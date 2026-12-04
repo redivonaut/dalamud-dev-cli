@@ -12,7 +12,7 @@
     <Authors>kyoufuku</Authors>
     <Description>CLI tool for Dalamud plugin development workflow</Description>
     <PackageTags>dalamud;ffxiv;plugin;cli;dev-tool</PackageTags>
-    <RepositoryUrl>https://github.com/kyoufuku/dalamud-dev-cli</RepositoryUrl>
+    <RepositoryUrl>https://github.com/redivonaut/dalamud-dev-cli</RepositoryUrl>
   </PropertyGroup>
 
   <ItemGroup>

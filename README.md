@@ -1,53 +1,81 @@
 # DalamudDevCli
 
-CLI tool for Dalamud plugin development workflow.
+[![GitHub license](https://img.shields.io/github/license/redivonaut/dalamud-dev-cli)](https://github.com/redivonaut/dalamud-dev-cli/blob/master/LICENSE)
+[![NuGet version](https://img.shields.io/nuget/v/DalamudDevCli)](https://www.nuget.org/packages/DalamudDevCli)
+
+`dalamud-dev` is a command-line utility designed to streamline the local development loop for **Final Fantasy XIV Dalamud plugins**. 
+
+It unifies scaffolding, building, watch-mode hot reloading, deployment to XIVLauncher's dev folder, and manifest/project validation into a single developer-friendly tool.
+
+---
+
+## 📥 Installation
 
 ```bash
-# Install as global tool
-dotnet tool install --global --add-source ./nupkg DalamudDevCli
+# Install as a global .NET tool
+dotnet tool install --global DalamudDevCli
 
-# Or run directly
+# Or run directly from source
 dotnet run --project src/DalamudDevCli -- --help
 ```
 
-## Commands
+---
 
-| Command | Description |
-|---------|-------------|
-| `dalamud-dev new <name>` | Scaffold new plugin from template |
-| `dalamud-dev build` | Build plugin project |
-| `dalamud-dev build --watch --deploy` | Watch mode with auto-deploy to dev folder |
-| `dalamud-dev deploy` | Deploy built plugin to dev folder |
-| `dalamud-dev validate` | Validate manifest and project |
+## 🛠️ Commands
 
-## Quick Start
+| Command | Description | Example |
+|---------|-------------|---------|
+| `new <name>` | Scaffold a new plugin from templates | `dalamud-dev new MyPlugin --template NotNite` |
+| `build` | Build the plugin project | `dalamud-dev build --project MyPlugin.csproj` |
+| `build --watch --deploy` | Watch mode with auto-rebuild and deploy | `dalamud-dev build --watch --deploy` |
+| `deploy` | Deploy built binaries to the dev plugin folder | `dalamud-dev deploy --deploy-path "C:\...\plugin\dev\MyPlugin"` |
+| `validate` | Validate project setup and manifest | `dalamud-dev validate` |
+
+---
+
+## 🚀 Quick Start
 
 ```bash
-# Create new plugin
+# 1. Create a new plugin with a target deploy path configured
 dalamud-dev new MyPlugin --template NotNite --deploy-path "C:\Users\<YourUser>\AppData\Roaming\XIVLauncher\plugin\dev\MyPlugin"
 
-# Build and deploy in one command
+# 2. Navigate into your plugin directory
 cd MyPlugin
+
+# 3. Build and deploy in one command
 dalamud-dev build --deploy
 
-# Watch mode (rebuilds + deploys on file change)
+# 4. Start development watch mode (auto-rebuilds and deploys on file changes)
 dalamud-dev build --watch --deploy
 ```
 
-## Templates Supported
+---
 
-- `NotNite` — `NotNite.DalamudPluginTemplate` (default)
-- `DalaMock` — `DalaMock.PluginTemplate` (with test host)
-- `Zeffuro` — `Zeffuro.DalamudPluginTemplates`
-- `SamplePlugin` — Official Dalamud sample
+## 📋 Supported Templates
 
-## Deploy Path
+- **`NotNite`** — `NotNite.DalamudPluginTemplate` (Default)
+- **`DalaMock`** — `DalaMock.PluginTemplate` (Includes out-of-game test host)
+- **`Zeffuro`** — `Zeffuro.DalamudPluginTemplates`
+- **`SamplePlugin`** — Official Dalamud sample template
 
-Default deploy path: `C:\Users\<YourUser>\AppData\Roaming\XIVLauncher\plugin\dev\<YourPlugin>`
+---
 
-Override with `--deploy-path` or set in `.csproj`:
+## ⚙️ Configuration
+
+In your plugin's `.csproj`, you can specify a default deploy path so you don't have to pass `--deploy-path` every time:
+
 ```xml
 <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
-  <DalamudDevDeployPath>C:\Your\Path\Here</DalamudDevDeployPath>
+  <DalamudDevDeployPath>C:\Users\<YourUser>\AppData\Roaming\XIVLauncher\plugin\dev\MyPlugin</DalamudDevDeployPath>
 </PropertyGroup>
 ```
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Please check out [CONTRIBUTING.md](CONTRIBUTING.md) and our pinned [Roadmap Issue](https://github.com/redivonaut/dalamud-dev-cli/issues/9) to see how you can get involved.
+
+## 📄 License
+
+Distributed under the MIT License. See `LICENSE` for more information.
