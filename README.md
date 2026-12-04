@@ -1,15 +1,12 @@
 # DalamudDevCli
 
-[![GitHub license](https://img.shields.io/github/license/redivonaut/dalamud-dev-cli)](https://github.com/redivonaut/dalamud-dev-cli/blob/master/LICENSE)
-[![NuGet version](https://img.shields.io/nuget/v/DalamudDevCli)](https://www.nuget.org/packages/DalamudDevCli)
-
-`dalamud-dev` is a command-line utility designed to streamline the local development loop for **Final Fantasy XIV Dalamud plugins**. 
+`dalamud-dev` is a command-line utility designed to streamline the local development loop for Final Fantasy XIV Dalamud plugins. 
 
 It unifies scaffolding, building, watch-mode hot reloading, deployment to XIVLauncher's dev folder, and manifest/project validation into a single developer-friendly tool.
 
 ---
 
-## 📥 Installation
+## Installation
 
 ```bash
 # Install as a global .NET tool
@@ -21,7 +18,7 @@ dotnet run --project src/DalamudDevCli -- --help
 
 ---
 
-## 🛠️ Commands
+## Commands
 
 | Command | Description | Example |
 |---------|-------------|---------|
@@ -33,7 +30,7 @@ dotnet run --project src/DalamudDevCli -- --help
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ```bash
 # 1. Create a new plugin with a target deploy path configured
@@ -51,7 +48,7 @@ dalamud-dev build --watch --deploy
 
 ---
 
-## 📋 Supported Templates
+## Supported Templates
 
 - **`NotNite`** — `NotNite.DalamudPluginTemplate` (Default)
 - **`DalaMock`** — `DalaMock.PluginTemplate` (Includes out-of-game test host)
@@ -60,7 +57,7 @@ dalamud-dev build --watch --deploy
 
 ---
 
-## ⚙️ Configuration
+## Configuration
 
 In your plugin's `.csproj`, you can specify a default deploy path so you don't have to pass `--deploy-path` every time:
 
@@ -72,10 +69,10 @@ In your plugin's `.csproj`, you can specify a default deploy path so you don't h
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
-Contributions are welcome! Please check out [CONTRIBUTING.md](CONTRIBUTING.md) and our pinned [Roadmap Issue](https://github.com/redivonaut/dalamud-dev-cli/issues/9) to see how you can get involved.
+Contributions are welcome! Please check out CONTRIBUTING.md and our pinned Roadmap Issue to see how you can get involved.
 
-## 📄 License
+## License
 
-Distributed under the MIT License. See `LICENSE` for more information.
+Distributed under the MIT License. See LICENSE for more information.
