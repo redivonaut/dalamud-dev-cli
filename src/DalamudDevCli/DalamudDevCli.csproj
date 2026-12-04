@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>dalamud-dev</ToolCommandName>
+    <PackageId>DalamudDevCli</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>kyoufuku</Authors>
+    <Description>CLI tool for Dalamud plugin development workflow</Description>
+    <PackageTags>dalamud;ffxiv;plugin;cli;dev-tool</PackageTags>
+    <RepositoryUrl>https://github.com/kyoufuku/dalamud-dev-cli</RepositoryUrl>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.CommandLine" Version="2.0.0-beta4.22272.1" />
+    <PackageReference Include="Microsoft.Build" Version="17.10.0" />
+    <PackageReference Include="Microsoft.Build.Utilities.Core" Version="17.10.0" />
+  </ItemGroup>
+
+</Project>
