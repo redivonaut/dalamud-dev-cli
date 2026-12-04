@@ -1,7 +1,9 @@
 # DalamudDevCli
 
 [![GitHub license](https://img.shields.io/github/license/redivonaut/dalamud-dev-cli)](https://github.com/redivonaut/dalamud-dev-cli/blob/master/LICENSE)
-[![CI status](https://github.com/redivonaut/dalamud-dev-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/redivonaut/dalamud-dev-cli/actions/workflows/ci.yml)
+[![CI status](https://img.shields.io/github/actions/workflow/status/redivonaut/dalamud-dev-cli/ci.yml?branch=master)](https://github.com/redivonaut/dalamud-dev-cli/actions/workflows/ci.yml)
+[![NuGet Version](https://img.shields.io/nuget/v/DalamudDevCli.svg)](https://www.nuget.org/packages/DalamudDevCli)
+[![NuGet Downloads](https://img.shields.io/nuget/dt/DalamudDevCli.svg)](https://www.nuget.org/packages/DalamudDevCli)
 
 `dalamud-dev` is a command-line utility designed to streamline the local development loop for Final Fantasy XIV Dalamud plugins. 
 
