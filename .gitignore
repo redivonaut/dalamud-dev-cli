@@ -1,25 +1,4 @@
-# Build outputs
-bin/
-obj/
+404: Not Found
+# NuGet packages
 *.nupkg
-
-# IDE
-.vs/
-.idea/
-*.user
-*.suo
-
-# OS
-.DS_Store
-Thumbs.db
-
-# Local config
-appsettings.local.json
-*.local.json
-
-# Test results
-TestResults/
-*.trx
-
-# Tool cache
 ~/.templateengine/

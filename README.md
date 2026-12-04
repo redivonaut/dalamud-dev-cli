@@ -1,5 +1,8 @@
 # DalamudDevCli
 
+[![GitHub license](https://img.shields.io/github/license/redivonaut/dalamud-dev-cli)](https://github.com/redivonaut/dalamud-dev-cli/blob/master/LICENSE)
+[![CI status](https://github.com/redivonaut/dalamud-dev-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/redivonaut/dalamud-dev-cli/actions/workflows/ci.yml)
+
 `dalamud-dev` is a command-line utility designed to streamline the local development loop for Final Fantasy XIV Dalamud plugins. 
 
 It unifies scaffolding, building, watch-mode hot reloading, deployment to XIVLauncher's dev folder, and manifest/project validation into a single developer-friendly tool.
@@ -71,8 +74,8 @@ In your plugin's `.csproj`, you can specify a default deploy path so you don't h
 
 ## Contributing
 
-Contributions are welcome! Please check out CONTRIBUTING.md and our pinned Roadmap Issue to see how you can get involved.
+Contributions are welcome! Please check out [CONTRIBUTING.md](CONTRIBUTING.md) and our pinned [Roadmap Issue](https://github.com/redivonaut/dalamud-dev-cli/issues/9) to see how you can get involved.
 
 ## License
 
-Distributed under the MIT License. See LICENSE for more information.
+Distributed under the MIT License. See [LICENSE](LICENSE) for more information.
