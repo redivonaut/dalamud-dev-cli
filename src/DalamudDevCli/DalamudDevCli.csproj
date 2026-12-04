@@ -9,7 +9,7 @@
     <ToolCommandName>dalamud-dev</ToolCommandName>
     <PackageId>DalamudDevCli</PackageId>
     <Version>0.1.0</Version>
-    <Authors>kyoufuku</Authors>
+    <Authors>redivonaut</Authors>
     <Description>CLI tool for Dalamud plugin development workflow</Description>
     <PackageTags>dalamud;ffxiv;plugin;cli;dev-tool</PackageTags>
     <RepositoryUrl>https://github.com/redivonaut/dalamud-dev-cli</RepositoryUrl>
