@@ -24,7 +24,7 @@ dotnet run --project src/DalamudDevCli -- --help
 
 ```bash
 # Create new plugin
-dalamud-dev new MyPlugin --template NotNite --deploy-path "C:\Users\alyss\AppData\Roaming\XIVLauncher\plugin\dev\MyPlugin"
+dalamud-dev new MyPlugin --template NotNite --deploy-path "C:\Users\<YourUser>\AppData\Roaming\XIVLauncher\plugin\dev\MyPlugin"
 
 # Build and deploy in one command
 cd MyPlugin
@@ -43,7 +43,7 @@ dalamud-dev build --watch --deploy
 
 ## Deploy Path
 
-Default deploy path: `C:\Users\alyss\AppData\Roaming\XIVLauncher\plugin\dev\FFXIV.CwlsRelay`
+Default deploy path: `C:\Users\<YourUser>\AppData\Roaming\XIVLauncher\plugin\dev\<YourPlugin>`
 
 Override with `--deploy-path` or set in `.csproj`:
 ```xml

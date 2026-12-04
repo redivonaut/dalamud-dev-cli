@@ -7,7 +7,7 @@ namespace DalamudDevCli;
 
 internal static class DeployCommandHandler
 {
-    private const string DefaultDeployPath = @"C:\Users\alyss\AppData\Roaming\XIVLauncher\plugin\dev\FFXIV.CwlsRelay";
+    private const string DefaultDeployPath = @"";
 
     public static async Task<int> Execute(FileInfo? project, string configuration, string deployPath)
     {
@@ -20,6 +20,18 @@ internal static class DeployCommandHandler
 
         configuration = string.IsNullOrWhiteSpace(configuration) ? "Debug" : configuration;
         deployPath = string.IsNullOrWhiteSpace(deployPath) ? DefaultDeployPath : deployPath;
+
+        // If no deploy path provided, try to read from project
+        if (string.IsNullOrWhiteSpace(deployPath))
+        {
+            deployPath = GetDeployPathFromProject(project);
+        }
+
+        if (string.IsNullOrWhiteSpace(deployPath))
+        {
+            Console.Error.WriteLine("No deploy path specified. Use --deploy-path or set <DalamudDevDeployPath> in .csproj");
+            return 1;
+        }
 
         var deployDir = new DirectoryInfo(deployPath);
         if (!deployDir.Exists)
@@ -39,8 +51,20 @@ internal static class DeployCommandHandler
 
         Console.WriteLine($"Deploying from {outputPath} to {deployPath}...");
 
-        // Copy DLL, JSON, deps.json, pdb
-        var pluginName = Path.GetFileNameWithoutExtension(project.FullName);
+        // Get plugin name from AssemblyName (not csproj filename)
+        var pluginName = GetAssemblyName(project) ?? Path.GetFileNameWithoutExtension(project.FullName);
+        if (pluginName == Path.GetFileNameWithoutExtension(project.FullName))
+        {
+            // Fallback: try reading AssemblyName from csproj text directly
+            try
+            {
+                var csprojText = File.ReadAllText(project.FullName);
+                var match = System.Text.RegularExpressions.Regex.Match(csprojText, @"<AssemblyName>([^<]+)</AssemblyName>");
+                if (match.Success)
+                    pluginName = match.Groups[1].Value;
+            }
+            catch { }
+        }
         var filesToCopy = new[]
         {
             $"{pluginName}.dll",
@@ -69,7 +93,7 @@ internal static class DeployCommandHandler
         }
 
         Console.WriteLine($"Deployed {copied} file(s) to {deployPath}");
-        Console.WriteLine("Enable in-game with /xlplugins → FFXIV.CwlsRelay");
+        Console.WriteLine("Enable in-game with /xlplugins → <YourPlugin>");
         return 0;
     }
 
@@ -99,7 +123,16 @@ internal static class DeployCommandHandler
         catch
         {
             // Fallback
-            return Path.GetFullPath(Path.Combine(project.DirectoryName!, "bin", configuration, "net10.0-windows"));
+            var fallback = Path.GetFullPath(Path.Combine(project.DirectoryName!, "bin", configuration, "net10.0-windows"));
+            if (Directory.Exists(fallback))
+                return fallback;
+            
+            // Try without TFM subfolder (some SDKs output directly)
+            fallback = Path.GetFullPath(Path.Combine(project.DirectoryName!, "bin", configuration));
+            if (Directory.Exists(fallback))
+                return fallback;
+            
+            return null;
         }
     }
 
@@ -107,5 +140,35 @@ internal static class DeployCommandHandler
     {
         var files = Directory.GetFiles(dir, "*.csproj", SearchOption.TopDirectoryOnly);
         return files.Length > 0 ? new FileInfo(files[0]) : null;
+    }
+
+    private static string? GetAssemblyName(FileInfo project)
+    {
+        try
+        {
+            var projectCollection = new ProjectCollection();
+            var msbuildProject = projectCollection.LoadProject(project.FullName);
+            var assemblyName = msbuildProject.GetProperty("AssemblyName")?.EvaluatedValue;
+            return string.IsNullOrWhiteSpace(assemblyName) ? null : assemblyName;
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    private static string? GetDeployPathFromProject(FileInfo project)
+    {
+        try
+        {
+            var projectCollection = new ProjectCollection();
+            var msbuildProject = projectCollection.LoadProject(project.FullName);
+            var deployPath = msbuildProject.GetProperty("DalamudDevDeployPath")?.EvaluatedValue;
+            return string.IsNullOrWhiteSpace(deployPath) ? null : deployPath;
+        }
+        catch
+        {
+            return null;
+        }
     }
 }
